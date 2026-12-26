@@ -79,7 +79,7 @@ export function takeUp(game, m, fi) {
   }
   const after = `atk ${monsterAtk(m)} · def ${monsterDef(m)} · hp ${m.hp}`;
   const verb = m.kind.id === 'rattlebag' ? 'swallows' : it.kind === 'draught' ? 'drinks' : 'picks up';
-  game.stats.takenByThem.push({ item: it.name, by: m.kind.name, yours: fi.yours, depth: game.floor.depth });
+  game.stats.takenByThem.push({ item: it.name, by: m.kind.name, yours: fi.yours, seen: !!fi.seen, depth: game.floor.depth });
   game.say(`${m.kind.name} ${verb} the ${it.name}${fi.yours ? ' you left' : ''}: ${before} → ${after}`, 'bad');
   game.events.push({ type: 'pickup', uid: m.uid, item: it.id });
 }

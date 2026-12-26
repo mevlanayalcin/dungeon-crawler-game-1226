@@ -123,6 +123,7 @@ export class Game {
   refreshSight() {
     this.visible = visibleTiles(this.floor.tiles, this.player.x, this.player.y, this.torchReach());
     for (const k of this.visible) this.explore.add(k);
+    for (const fi of this.floor.items) if (this.visible.has(fi.y * W + fi.x)) fi.seen = true;
   }
 
   distancesFrom(x, y) {

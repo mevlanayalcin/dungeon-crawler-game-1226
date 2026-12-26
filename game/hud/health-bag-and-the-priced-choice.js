@@ -47,7 +47,7 @@ export class Hud {
     const p = game.player, f = game.floor;
     const room = f.roomAt[p.y][p.x] >= 0 ? f.rooms[f.roomAt[p.y][p.x]].kind.name : 'Corridor';
     this.title.innerHTML = `<h2>LEAVINGS</h2><div class="big">FLOOR ${f.depth} OF ${FLOOR_COUNT}</div>
-      <div class="dim">${room.toUpperCase()} · TURN ${game.turn}</div>
+      <div class="dim">${room.toUpperCase()} · TURN ${game.turn} · THEY HIT ×${f.rules.power.toFixed(2)}</div>
       <div class="dim">${f.monsters.length} MONSTERS · ${f.items.length} LOOT ON THIS FLOOR</div>`;
     const pct = minimap(this.map, game, wanted);
     this.mapLabel.innerHTML = `<span>EXPLORED ${pct}%</span><span>${game.explored(f.stair.x, f.stair.y) ? 'STAIR FOUND' : 'STAIR NOT FOUND'}</span>`;
@@ -108,7 +108,7 @@ export class Hud {
     this.end.innerHTML = `<h1>${won ? 'OUT OF THE EIGHTH FLOOR' : `FALLEN ON FLOOR ${game.floor.depth}`}</h1>
       <p>${won ? 'You climbed out with what you kept.' : 'What you left fought you to the end.'} ${game.turn} turns.</p>
       <div class="cols"><div><h3>WHAT YOU DID WITH THE LOOT</h3><ul><li>Taken <b>${s.taken}</b></li><li>Smashed <b>${s.smashed}</b></li><li>Left for them <b>${s.left}</b></li><li>Monsters felled <b>${s.kills}</b></li></ul></div>
-      <div><h3>WHAT THEY DID WITH IT</h3><ul><li>Picked up by monsters <b>${s.takenByThem.length}</b></li><li>Used on you <b>${s.usedOnYou.length}</b></li><li>Carried down a floor <b>${s.carriedDown.length}</b></li>${theirs}</ul></div></div>
+      <div><h3>WHAT THEY DID WITH IT</h3><ul><li>Picked up by monsters <b>${s.takenByThem.length}</b>, of it loot you had seen and left <b>${s.takenByThem.filter((t) => t.seen).length}</b></li><li>Used on you <b>${s.usedOnYou.length}</b></li><li>Carried down a floor <b>${s.carriedDown.length}</b></li>${theirs}</ul></div></div>
       <p class="dim">Proven at start: ${proof.stairReached}/${proof.floors} floors walkable to the stair · ${proof.lootReachable}/${proof.loot} loot reachable · ${proof.races} loot races timed. Press R to go down again.</p>`;
   }
 }

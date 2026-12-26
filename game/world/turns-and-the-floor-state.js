@@ -27,6 +27,7 @@ export class Game {
     };
     this.stats = { taken: 0, smashed: 0, left: 0, kills: 0, takenByThem: [], usedOnYou: [], carriedDown: [], captains: 0, deepest: 1, kindsSeen: [] };
     this.enterFloor(1, { items: [], kind: null });
+    this.say('WASD or arrows: step and strike · G take · X smash · 1-6 pick, E use, Q leave it · Enter: the stair', 'warn');
   }
 
   enterFloor(depth, carried) {

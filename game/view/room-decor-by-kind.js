@@ -64,6 +64,16 @@ export function decorFor(floor) {
       for (let i = before; i < lights.length; i++) lights[i].push(x, y);
     }
   }
+  // Two sconces on the far wall of every room: a flame that glows without lighting the room, for mood.
+  for (const r of floor.rooms) {
+    for (const x of [r.x + 1, r.x + r.w - 2]) {
+      if (floor.tiles[r.y - 1]?.[x] !== '#') continue;
+      const g = new THREE.Group();
+      g.add(piece(BOX, IRON, x, 0.95, r.y - 0.46, 0.08, 0.3, 0.12));
+      g.add(piece(SPH, FLAME, x, 1.16, r.y - 0.4, 0.14, 0.22, 0.14));
+      track(g, x, r.y);
+    }
+  }
   for (let y = 0; y < floor.tiles.length; y++) for (let x = 0; x < floor.tiles[0].length; x++) {
     const t = floor.tiles[y][x];
     if (t === 'o') track(piece(CYL, STONE, x, 0.7, y, 0.62, 1.4, 0.62), x, y);

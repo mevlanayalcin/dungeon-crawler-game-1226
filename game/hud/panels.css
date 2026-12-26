@@ -9,7 +9,7 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #07090a; fon
 .rule { position: absolute; top: 0; padding: 8px 20px 10px; background: radial-gradient(ellipse at 50% 30%, rgba(7,9,10,0.92), rgba(7,9,10,0.6) 60%, rgba(7,9,10,0) 100%); left: 50%; transform: translateX(-50%); text-align: center; width: 680px; text-shadow: 0 2px 6px #000; }
 .rule h1 { margin: 0; font-size: 32px; letter-spacing: 2px; color: #f6ead0; }
 .rule p { margin: 2px 0 0; font-size: 15px; color: #e0d2b4; font-family: 'Trebuchet MS', sans-serif; }
-.titlebox { top: 10px; left: 12px; width: 200px; background: rgba(10, 13, 13, 0.6); border-color: transparent; }
+.titlebox { top: 10px; left: 12px; width: 262px; background: rgba(10, 13, 13, 0.6); border-color: transparent; }
 .titlebox h2 { margin: 0; color: #f0a850; letter-spacing: 4px; font-size: 22px; }
 .titlebox .big { font-size: 15px; font-family: 'Trebuchet MS', sans-serif; font-weight: bold; }
 .mapbox { top: 10px; right: 12px; padding: 6px; }

@@ -47,8 +47,8 @@ export class Hud {
     const p = game.player, f = game.floor;
     const room = f.roomAt[p.y][p.x] >= 0 ? f.rooms[f.roomAt[p.y][p.x]].kind.name : 'Corridor';
     this.title.innerHTML = `<h2>LEAVINGS</h2><div class="big">FLOOR ${f.depth} OF ${FLOOR_COUNT}</div>
-      <div class="dim">${room.toUpperCase()} · TURN ${game.turn} · THEY HIT ×${f.rules.power.toFixed(2)}</div>
-      <div class="dim">${f.monsters.length} MONSTERS · ${f.items.length} LOOT ON THIS FLOOR</div>`;
+      <div class="dim">${room.toUpperCase()} · TURN ${game.turn}</div>
+      <div class="dim">${f.monsters.length} MONSTERS · ${f.items.length} LOOT · THEY HIT ×${f.rules.power.toFixed(2)}</div>`;
     const pct = minimap(this.map, game, wanted);
     this.mapLabel.innerHTML = `<span>EXPLORED ${pct}%</span><span>${game.explored(f.stair.x, f.stair.y) ? 'STAIR FOUND' : 'STAIR NOT FOUND'}</span>`;
     this.drawChoice(game);

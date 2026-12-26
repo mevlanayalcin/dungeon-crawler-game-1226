@@ -3,7 +3,6 @@
 // you with it: a Cairnback with the Quarry Maul you left hits for 11, a Shellback in your old Chain
 // Shirt shrugs off your knife, a Gnawer drinks the draught you had no room for. Kill it and it drops
 // what it took (all but what a Rattlebag swallowed).
-import { walkDistances } from '../floors/8-floors-of-9-room-kinds.js';
 
 export function monsterAtk(m) {
   return m.atk + (m.weapon ? m.weapon.atk : 0) + (m.light && m.light.light ? 2 : 0);
@@ -96,4 +95,3 @@ export function lootRaceSummary(game) {
   return { takenByThem: game.stats.takenByThem.length, ofYours: left };
 }
 
-export { walkDistances };

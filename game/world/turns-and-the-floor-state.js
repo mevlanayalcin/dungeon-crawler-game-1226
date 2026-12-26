@@ -5,12 +5,13 @@ import { ITEM_BY_ID } from '../loot/24-items-and-what-they-do-in-their-hands.js'
 import { dropWhatItTook } from '../loot/what-you-leave-they-wield.js';
 import { monsterTurn } from '../monsters/walk-to-the-loot-then-to-you.js';
 import { playerSwing } from '../fight/bump-to-strike-hits-land-where-aimed.js';
-import { take, smash, useSelected, dropSelected, stepOnto } from '../bag/6-slots-take-smash-or-leave.js';
+import { take, smash, useSelected, dropSelected } from '../bag/6-slots-take-smash-or-leave.js';
 import { carryDown, placeCaptain } from '../deep/what-they-hold-is-carried-down.js';
 import { springTrap } from '../traps/3-traps-that-spring-on-anyone.js';
 import { visibleTiles } from '../core/line-of-sight-and-torch-reach.js';
 
-export const BASE_HP = 22;
+export const BASE_HP = 26;
+export const CATCH_BREATH_TURNS = 5;
 export const TORCH_REACH = 5;
 
 export class Game {
@@ -67,7 +68,8 @@ export class Game {
     const nx = p.x + dx, ny = p.y + dy;
     if (!this.isOpen(nx, ny) || this.monsterAt(nx, ny)) return 0;
     p.x = nx; p.y = ny;
-    stepOnto(this, nx, ny);
+    const trap = this.floor.traps.find((t) => t.x === nx && t.y === ny && !t.spent);
+    if (trap) springTrap(this, trap, p);
     const fi = this.floor.items.find((it) => it.x === nx && it.y === ny);
     if (fi) this.say(`Here lies the ${fi.item.name}: G take · X smash · walk on to leave it`);
     return 1;
@@ -80,6 +82,9 @@ export class Game {
     if (carried.items.length) this.stats.carriedDown.push(...carried.items.map((it) => it.name));
     if (this.floor.depth >= FLOOR_COUNT) { this.over = { won: true, turn: this.turn }; this.say('You climb out of the eighth floor', 'good'); return true; }
     this.enterFloor(this.floor.depth + 1, carried);
+    // Each stair down hardens you a little, as each floor hardens them.
+    p.bonusHp += 3;
+    p.hp = Math.min(this.playerMaxHp(), p.hp + 8);
     this.say(`Floor ${this.floor.depth} of ${FLOOR_COUNT}`, 'warn');
     return true;
   }
@@ -95,6 +100,8 @@ export class Game {
       }
       const p = this.player;
       if (p.bag.some((it) => it.regen) && ++p.ringTick % 6 === 0) p.hp = Math.min(this.playerMaxHp(), p.hp + 1);
+      // With nothing in sight you catch your breath: 1 health every few turns.
+      if (this.turn % CATCH_BREATH_TURNS === 0 && !this.floor.monsters.some((m) => this.canSee(m.x, m.y))) p.hp = Math.min(this.playerMaxHp(), p.hp + 1);
       if (p.hp <= 0) { p.hp = 0; this.over = { won: false, turn: this.turn }; this.say('You fall', 'bad'); }
     }
     this.distCache = new Map();

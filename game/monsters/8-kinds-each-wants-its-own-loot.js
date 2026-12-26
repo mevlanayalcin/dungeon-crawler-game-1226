@@ -57,3 +57,12 @@ export const KIND_BY_ID = Object.fromEntries(KINDS.map((k) => [k.id, k]));
 export function kindsOnFloor(depth) {
   return KINDS.filter((k) => k.from <= depth);
 }
+
+// A monster as it stands on a floor: its kind's numbers scaled by depth, and empty hands.
+export function spawnMonster(kind, x, y, power, uid, asleep, captain = false) {
+  const hp = Math.round(kind.hp * power * (captain ? 1.6 : 1));
+  return {
+    uid, kind, x, y, hp, maxHp: hp, atk: Math.round(kind.atk * power) + (captain ? 1 : 0), def: kind.def,
+    asleep, captain, weapon: null, armour: null, light: null, holds: [], swallowed: [], stunned: 0, wait: 0, target: null, tick: 0,
+  };
+}

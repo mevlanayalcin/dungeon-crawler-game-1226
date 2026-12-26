@@ -4,10 +4,10 @@ import { Game } from '../world/turns-and-the-floor-state.js';
 import { autopilotAction } from './autopilot-plays-for-the-screenshots.js';
 
 export const POSES = {
-  cover: { seed: 17, turns: 252 },
-  map: { seed: 9, turns: 478 },
-  deep: { seed: 23, turns: 420 },
-  end: { seed: 17, turns: 2000 },
+  cover: { seed: 46, turns: 910 },
+  fight: { seed: 10, turns: 1033 },
+  deep: { seed: 32, turns: 1289 },
+  end: { seed: 6, turns: 3000 },
 };
 
 export function playPose(name) {

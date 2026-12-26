@@ -38,13 +38,17 @@ export function gainFor(m, it) {
   return it.them;
 }
 
-// The loot the panel prices: what you stand on, else the nearest piece in sight.
+// The loot the panel prices: what you stand on, else the nearest piece in sight that a monster is
+// walking to (what is at stake), else the nearest piece in sight.
 export function lootToPrice(game) {
   const p = game.player;
+  const under = game.floor.items.find((fi) => fi.x === p.x && fi.y === p.y);
+  if (under) return under;
+  const sought = new Set(game.floor.monsters.filter((m) => m.target && !m.asleep).map((m) => m.target));
   let best = null;
   for (const fi of game.floor.items) {
     if (!game.canSee(fi.x, fi.y)) continue;
-    const d = Math.abs(fi.x - p.x) + Math.abs(fi.y - p.y);
+    const d = Math.abs(fi.x - p.x) + Math.abs(fi.y - p.y) - (sought.has(fi.uid) ? 100 : 0);
     if (!best || d < best.d) best = { fi, d };
   }
   return best ? best.fi : null;

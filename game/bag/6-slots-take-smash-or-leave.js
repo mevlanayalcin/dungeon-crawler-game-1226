@@ -2,7 +2,6 @@
 //   TAKE   it goes in the bag; with the bag full, the slot you picked drops in its place, for them
 //   SMASH  2 turns and a noise that wakes the floor near you, and nobody ever has it
 //   LEAVE  walk on, and the monster that wants it comes for it
-import { springTrap } from '../traps/3-traps-that-spring-on-anyone.js';
 
 export const BAG_SLOTS = 6;
 export const SMASH_TURNS = 2;
@@ -108,9 +107,4 @@ function readScroll(game, sc) {
     else { game.say('You have not seen the stair yet: the scroll fizzles'); return; }
   }
   game.say(`You read the ${sc.name}: ${sc.you}`, 'good');
-}
-
-export function stepOnto(game, x, y) {
-  const trap = game.floor.traps.find((t) => t.x === x && t.y === y && !t.spent);
-  if (trap) springTrap(game, trap, game.player);
 }

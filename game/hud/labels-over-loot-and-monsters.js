@@ -20,10 +20,11 @@ export class Labels {
       const yours = new Set(game.stats.takenByThem.filter((t) => t.yours).map((t) => t.item));
       const holds = held.map((it) => `<b class="${yours.has(it.name) ? 'yours' : ''}">${it.name}${yours.has(it.name) ? ' (yours)' : ''}</b>`).join(' ');
       const goal = m.target ? game.floor.items.find((fi) => fi.uid === m.target) : null;
-      const state = m.asleep ? 'asleep' : goal ? `→ ${goal.item.name} in ${game.distancesFrom(goal.x, goal.y)[m.y][m.x]}` : m.hunting ? 'hunting you' : 'wandering';
+      const steps = goal ? game.distancesFrom(goal.x, goal.y)[m.y][m.x] : 0;
+      const state = m.asleep ? 'asleep' : goal ? (steps ? `→ walking to the ${goal.item.name}: ${steps}` : `takes up the ${goal.item.name}`) : m.hunting ? 'hunting you' : '';
       parts.push(`<div class="tag mon${m.captain ? ' cap' : ''}" style="left:${s.x}px;top:${s.y}px">
         <i>${m.kind.name.toUpperCase()}${m.captain ? ' CAPTAIN' : ''}</i> <span>atk ${monsterAtk(m)} · def ${monsterDef(m)} · ${m.hp}/${m.maxHp}</span>
-        ${holds ? `<div class="holds">holds ${holds}</div>` : ''}<div class="state">${state}</div></div>`);
+        ${holds ? `<div class="holds">holds ${holds}</div>` : ''}${state ? `<div class="state">${state}</div>` : ''}</div>`);
     }
     for (const fi of game.floor.items) {
       if (!game.canSee(fi.x, fi.y)) continue;
@@ -32,7 +33,7 @@ export class Labels {
       const first = whoWantsIt(game, fi).find((x) => x.smells && !x.monster.asleep);
       const near = Math.abs(fi.x - p.x) + Math.abs(fi.y - p.y);
       parts.push(`<div class="tag loot${first ? ' wanted' : ''}${near === 0 ? ' under' : ''}" style="left:${s.x}px;top:${s.y}px">
-        ${fi.item.name}${first ? `<em>${first.monster.kind.name} in ${first.turns}</em>` : ''}</div>`);
+        ${fi.item.name}${first ? `<em>${first.turns ? `${first.monster.kind.name} in ${first.turns}` : `${first.monster.kind.name} takes it next`}</em>` : ''}</div>`);
     }
     const now = performance.now();
     for (const ev of game.events) {

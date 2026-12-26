@@ -6,7 +6,7 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #07090a; fon
 .panel h3 { margin: 0 0 6px; font-size: 13px; letter-spacing: 1.5px; color: #f0b860; font-family: 'Trebuchet MS', sans-serif; }
 .panel h3 span { float: right; color: #ffd890; }
 .dim { color: #a89c86; font-size: 12px; font-family: 'Trebuchet MS', sans-serif; }
-.rule { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); text-align: center; width: 680px; text-shadow: 0 2px 6px #000; }
+.rule { position: absolute; top: 0; padding: 8px 20px 10px; background: radial-gradient(ellipse at 50% 30%, rgba(7,9,10,0.92), rgba(7,9,10,0.6) 60%, rgba(7,9,10,0) 100%); left: 50%; transform: translateX(-50%); text-align: center; width: 680px; text-shadow: 0 2px 6px #000; }
 .rule h1 { margin: 0; font-size: 32px; letter-spacing: 2px; color: #f6ead0; }
 .rule p { margin: 2px 0 0; font-size: 15px; color: #e0d2b4; font-family: 'Trebuchet MS', sans-serif; }
 .titlebox { top: 10px; left: 12px; width: 200px; background: rgba(10, 13, 13, 0.6); border-color: transparent; }

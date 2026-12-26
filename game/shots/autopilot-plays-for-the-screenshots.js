@@ -7,7 +7,14 @@ const STEPS = [[1, 0], [-1, 0], [0, 1], [0, -1]];
 
 export function autopilotAction(game, { takeLoot = true, descend = true } = {}) {
   const p = game.player, f = game.floor;
-  for (const [dx, dy] of STEPS) if (game.monsterAt(p.x + dx, p.y + dy)) return { type: 'move', dx, dy };
+  const ready = p.bag.findIndex((it) => it.kind === 'draught' && !it.heal);
+  if (ready >= 0) { p.selected = ready; return { type: 'use' }; }
+  const foe = STEPS.find(([dx, dy]) => game.monsterAt(p.x + dx, p.y + dy));
+  if (foe) {
+    const sc = p.bag.findIndex((it) => it.kind === 'scroll' && it.spell !== 'stepping' || it.thrown);
+    if (sc >= 0 && p.hp < 14) { p.selected = sc; return { type: 'use' }; }
+    return { type: 'move', dx: foe[0], dy: foe[1] };
+  }
   if (p.hp < 9) {
     const i = p.bag.findIndex((it) => it.heal);
     if (i >= 0) { p.selected = i; return { type: 'use' }; }

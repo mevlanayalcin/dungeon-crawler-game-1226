@@ -2,7 +2,7 @@
 // the rooms each kind keeps, monsters that want it, traps, and the stair down in the farthest room.
 // Deeper floors hold more rooms, more monsters, more kinds of them, and they hit harder.
 import { ITEMS } from '../loot/24-items-and-what-they-do-in-their-hands.js';
-import { kindsOnFloor, KIND_BY_ID } from '../monsters/8-kinds-each-wants-its-own-loot.js';
+import { kindsOnFloor, KIND_BY_ID, spawnMonster } from '../monsters/8-kinds-each-wants-its-own-loot.js';
 import { TRAPS } from '../traps/3-traps-that-spring-on-anyone.js';
 import { makeRandom, mixSeed } from '../core/seeded-random.js';
 
@@ -111,7 +111,7 @@ export function layFloor(depth, runSeed) {
   let uid = 1;
   for (const r of rooms) {
     for (const want of r.kind.loot) {
-      const pool = ITEMS.filter((it) => it.kind === want && it.value <= 6 + depth * 2.5);
+      const pool = ITEMS.filter((it) => it.kind === want && (it.kind === 'trinket' || it.value <= 6 + depth * 2.5));
       const s = spotIn(r);
       if (s && pool.length) floor.items.push({ uid: uid++, item: rng.pick(pool), x: s.x, y: s.y, left: false });
     }
@@ -132,14 +132,6 @@ export function layFloor(depth, runSeed) {
   }
   floor.uid = uid;
   return floor;
-}
-
-export function spawnMonster(kind, x, y, power, uid, asleep, captain = false) {
-  const hp = Math.round(kind.hp * power * (captain ? 1.6 : 1));
-  return {
-    uid, kind, x, y, hp, maxHp: hp, atk: Math.round(kind.atk * power) + (captain ? 1 : 0), def: kind.def,
-    asleep, captain, weapon: null, armour: null, light: null, holds: [], swallowed: [], stunned: 0, wait: 0, target: null, tick: 0,
-  };
 }
 
 function carveCorridor(tiles, a, b, horizontalFirst) {

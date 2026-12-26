@@ -21,8 +21,8 @@ export class DungeonView {
     this.scene.background = new THREE.Color(0x07090a);
     this.scene.fog = new THREE.Fog(0x07090a, 11, 24);
     this.camera = new THREE.PerspectiveCamera(42, 16 / 10, 0.1, 80);
-    this.scene.add(new THREE.HemisphereLight(0x4a6a70, 0x1a120c, 0.55));
-    this.torch = new THREE.PointLight(0xff9a48, 15, 10, 1.4);
+    this.scene.add(new THREE.HemisphereLight(0x5a7a80, 0x2a1a10, 0.9));
+    this.torch = new THREE.PointLight(0xff9a48, 20, 12, 1.3);
     this.torch.castShadow = true;
     this.torch.shadow.mapSize.set(1024, 1024);
     this.torch.shadow.bias = -0.004;
@@ -84,6 +84,8 @@ export class DungeonView {
     this.routes = new THREE.Group();
     this.level.add(this.routes);
     this.player = playerMesh();
+    // The torch is in your hand: you cast no shadow of your own, or the light would sit inside you.
+    this.player.traverse((o) => { o.castShadow = false; });
     this.level.add(this.player);
   }
 
@@ -103,11 +105,11 @@ export class DungeonView {
     this.wallTiles.forEach(([x, y], i) => {
       const known = game.explored(x, y) || this.nearKnown(game, x, y);
       const cut = y > p.y && y - p.y <= 7 && Math.abs(x - p.x) <= 9;
-      const h = cut ? 0.28 : 1;
+      const h = cut ? 0.1 : 1;
       m4.makeScale(1, h, 1).setPosition(x, (WALL_H * h) / 2, y);
       if (!known) m4.makeScale(0, 0, 0);
       this.wallMesh.setMatrixAt(i, m4);
-      col.set(game.canSee(x, y) || this.nearSeen(game, x, y) ? 0xffffff : 0x3a3a3a);
+      col.set(cut ? 0x1a1816 : game.canSee(x, y) || this.nearSeen(game, x, y) ? 0xffffff : 0x3a3a3a);
       this.wallMesh.setColorAt(i, col);
     });
     for (const im of [this.floorMesh, this.wallMesh]) { im.instanceMatrix.needsUpdate = true; im.instanceColor.needsUpdate = true; }
@@ -157,8 +159,9 @@ export class DungeonView {
     }
     for (const [uid, e] of this.monsters) if (!alive.has(uid)) { this.level.remove(e.mesh); this.monsters.delete(uid); }
     dressPlayer(this.player, p);
+    this.player.traverse((o) => { o.castShadow = false; });
     this.playerTo = new THREE.Vector3(p.x, 0.05, p.y);
-    this.torch.distance = game.torchReach() + 4;
+    this.torch.distance = game.torchReach() + 6;
     this.drawRoutes(game);
   }
 
@@ -205,13 +208,13 @@ export class DungeonView {
     }
     for (const e of this.items.values()) e.mesh.rotation.y = time * 0.8;
     const pp = this.player.position;
-    this.torch.position.set(pp.x - 0.35, 1.55, pp.z + 0.2);
-    this.torch.intensity = 15 + Math.sin(time * 13) * 1.2 + Math.sin(time * 7.3) * 1.5;
-    const want = new THREE.Vector3(pp.x, 9.2, pp.z + 7.0);
+    this.torch.position.set(pp.x - 0.3, 2.3, pp.z + 0.25);
+    this.torch.intensity = 20 + Math.sin(time * 13) * 1.2 + Math.sin(time * 7.3) * 1.5;
+    const want = new THREE.Vector3(pp.x, 10.5, pp.z + 5.4);
     if (!this.camPos) this.camPos = want.clone();
     this.camPos.lerp(want, 1 - Math.exp(-dt * 5));
     this.camera.position.copy(this.camPos);
-    this.camera.lookAt(this.camPos.x, 0, this.camPos.z - 7.6);
+    this.camera.lookAt(this.camPos.x, 0, this.camPos.z - 6.9);
     this.decor.flicker(time);
     this.renderer.render(this.scene, this.camera);
   }

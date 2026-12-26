@@ -74,10 +74,10 @@ export class Hud {
     const here = fi.x === game.player.x && fi.y === game.player.y;
     const dist = Math.abs(fi.x - game.player.x) + Math.abs(fi.y - game.player.y);
     const take = c.take.full
-      ? `bag full → leaves your <b>${c.take.drops.name}</b> here${c.take.dropTo ? ` · ${c.take.dropTo.name} reaches it in ${c.take.dropTo.turns}` : ''}`
+      ? `bag full → leaves your <b>${c.take.drops.name}</b> ${here ? 'here' : 'there'}${c.take.dropTo ? ` · ${c.take.dropTo.name} ${c.take.dropTo.turns ? `reaches it in ${c.take.dropTo.turns}` : 'takes it next'}` : ''}`
       : `1 turn · bag ${game.player.bag.length + 1}/${BAG_SLOTS}`;
     const smash = `${c.smash.turns} turns · loud: wakes ${c.smash.wakes} asleep near you · nobody has it`;
-    const leave = c.leave ? `<b>${c.leave.name}</b> reaches it in ${c.leave.turns} turns · ${c.leave.gain}` : 'nothing near wants it yet';
+    const leave = c.leave ? `<b>${c.leave.name}</b> ${c.leave.turns ? `reaches it in ${c.leave.turns} turns` : 'takes it up next turn'} · ${c.leave.gain}` : 'nothing near wants it yet';
     this.choice.innerHTML = `<h3>${here ? 'AT YOUR FEET' : `IN SIGHT · ${dist} STEPS`}</h3><div class="loot">${describeItem(fi.item)}</div>
       <div class="dim">${fi.item.you} · in their hands: ${fi.item.them}</div>
       <div class="opt"><span class="key">G</span><div><b>TAKE</b><small>${take}</small></div></div>

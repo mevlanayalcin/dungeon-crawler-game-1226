@@ -11,7 +11,9 @@ export const POSES = {
 };
 
 export function playPose(name) {
-  const pose = POSES[name];
+  // Any moment can be posed for a look: ?shot=s<seed>t<turns>.
+  const free = /^s(\d+)t(\d+)$/.exec(name);
+  const pose = POSES[name] || (free && { seed: Number(free[1]), turns: Number(free[2]) });
   if (!pose) return null;
   const game = new Game(pose.seed);
   for (let i = 0; i < pose.turns && !game.over; i++) game.act(autopilotAction(game));

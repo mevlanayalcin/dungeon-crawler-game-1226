@@ -39,7 +39,7 @@ export class Hud {
     const n = (v) => v.toLocaleString('en-US');
     this.strip.innerHTML = [
       `<b>${FLOOR_COUNT}</b> FLOORS`, `<b>${ROOM_KINDS.length}</b> ROOM KINDS`, `<b>${KINDS.length}</b> MONSTERS, EACH WANTS ITS OWN LOOT`,
-      `<b>${ITEMS.length}</b> ITEMS WORK FOR WHOEVER HOLDS THEM`, `<b>${TRAPS.length}</b> TRAPS`,
+      `<b>${ITEMS.length}</b> ITEMS, WHAT EACH DOES IN THEIR HANDS`, `<b>${TRAPS.length}</b> TRAPS`,
       `<b>${n(proof.stairReached)}/${n(proof.floors)}</b> FLOORS PROVEN`, `<b>${n(proof.races)}</b> LOOT RACES TIMED`,
     ].join(' · ');
   }

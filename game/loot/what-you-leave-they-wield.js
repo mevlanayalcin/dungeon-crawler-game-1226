@@ -17,8 +17,9 @@ export function describeHold(m) {
   return held.map((it) => it.name);
 }
 
-// Who wants this floor item, and in how many of their turns they reach it (a sleeping monster counts
-// only once woken; a monster busy with nearer loot counts from there).
+// Who wants this floor item, and in how many of their turns they would walk to it from where they stand
+// (a heavy weapon doubles the turns). Sleepers are listed too; `smells` says it is within the monster's sense:
+// the labels show only the awake ones that smell it, the priced choice the nearest of all.
 export function whoWantsIt(game, floorItem) {
   const dist = game.distancesFrom(floorItem.x, floorItem.y);
   const out = [];

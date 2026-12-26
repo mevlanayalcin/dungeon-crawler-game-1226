@@ -51,7 +51,8 @@ export class Hud {
       <div class="dim">${room.toUpperCase()} · TURN ${game.turn}</div>
       <div class="dim">${f.monsters.length} MONSTERS · ${f.items.length} LOOT · THEY HIT ×${f.rules.power.toFixed(2)}</div>`;
     const pct = minimap(this.map, game, wanted);
-    this.mapLabel.innerHTML = `<span>EXPLORED ${pct}%</span><span>${game.explored(f.stair.x, f.stair.y) ? 'STAIR FOUND' : 'STAIR NOT FOUND'}</span>`;
+    const roomsSeen = f.rooms.filter((r) => game.explored(r.cx, r.cy)).length;
+    this.mapLabel.innerHTML = `<span>EXPLORED ${pct}% · ROOMS ${roomsSeen}/${f.rooms.length} · ${game.explored(f.stair.x, f.stair.y) ? 'STAIR FOUND' : 'STAIR UNSEEN'}</span>`;
     this.drawChoice(game);
     this.drawHeld(game);
     const seen = game.stats.kindsSeen;

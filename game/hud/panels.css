@@ -13,7 +13,7 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #07090a; fon
 .titlebox h2 { margin: 0; color: #f0a850; letter-spacing: 4px; font-size: 22px; }
 .titlebox .big { font-size: 15px; font-family: 'Trebuchet MS', sans-serif; font-weight: bold; }
 .mapbox { top: 10px; right: 12px; padding: 6px; }
-.maplabel { display: flex; justify-content: space-between; font: 11px 'Trebuchet MS', sans-serif; color: #c8b890; margin-bottom: 4px; letter-spacing: 1px; }
+.maplabel { width: 240px; text-align: center; white-space: nowrap; font: 10px 'Trebuchet MS', sans-serif; color: #c8b890; margin-bottom: 4px; letter-spacing: 0.5px; }
 .minimap { display: block; width: 240px; height: 180px; }
 .choice { top: 128px; left: 12px; width: 262px; }
 .choice .loot { font-size: 17px; color: #ffe0a0; margin-bottom: 2px; }

@@ -25,16 +25,18 @@ export class Game {
       x: 0, y: 0, hp: BASE_HP, weapon: ITEM_BY_ID['bone-knife'], armour: null, light: null,
       bag: [ITEM_BY_ID['mending-draught']], selected: 0, bonusAtk: 0, bonusDef: 0, bonusHp: 0, stunned: 0, ringTick: 0,
     };
-    this.stats = { taken: 0, smashed: 0, left: 0, kills: 0, takenByThem: [], usedOnYou: [], carriedDown: [], captains: 0, deepest: 1, kindsSeen: [] };
+    this.stats = { taken: 0, smashed: 0, left: 0, kills: 0, takenByThem: [], usedOnYou: [], carriedDown: [], captains: 0, deepest: 1, kindsSeen: [], floors: [] };
     this.enterFloor(1, { items: [], kind: null });
     this.say('WASD or arrows: step and strike · G take · X smash · 1-6 pick, E use, Q leave it · Enter: the stair', 'warn');
   }
 
   enterFloor(depth, carried) {
     this.floor = layFloor(depth, this.seed);
+    // One row per floor for the end card: how long it took and what happened to its loot.
+    this.stats.floors.push({ depth, from: this.turn, taken: 0, smashed: 0, kills: 0, captain: false });
     this.explore = new Set();
     const cap = placeCaptain(this.floor, carried, this.floor.uid++);
-    if (cap) { this.stats.captains++; this.say(`A ${cap.kind.name} Captain waits by the stair with what came down: ${cap.carriedDown.join(', ')}`, 'bad'); }
+    if (cap) { this.stats.captains++; this.floorRow().captain = true; this.say(`A ${cap.kind.name} Captain waits by the stair with what came down: ${cap.carriedDown.join(', ')}`, 'bad'); }
     this.player.x = this.floor.start.x;
     this.player.y = this.floor.start.y;
     this.stats.deepest = Math.max(this.stats.deepest, depth);
@@ -172,6 +174,7 @@ export class Game {
     this.floor.monsters = this.floor.monsters.filter((o) => o !== m);
     dropWhatItTook(this, m);
     this.stats.kills++;
+    this.floorRow().kills++;
     this.events.push({ type: 'death', uid: m.uid, x: m.x, y: m.y });
     this.say(`The ${m.kind.name}${m.captain ? ' Captain' : ''} falls${m.swallowed.length ? `; what it swallowed is gone (${m.swallowed.length})` : ''}`, 'good');
   }
@@ -193,6 +196,8 @@ export class Game {
     }
     return best ? best.m : null;
   }
+
+  floorRow() { return this.stats.floors[this.stats.floors.length - 1]; }
 
   say(text, tone = '') {
     this.log.push({ text, tone, turn: this.turn });

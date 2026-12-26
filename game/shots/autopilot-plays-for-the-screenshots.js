@@ -1,6 +1,7 @@
 // A plain player for the screenshots: it plays the real game turn by turn through game.act, the same
 // call the keys make. It strikes what stands next to it, takes loot it stands on, walks to loot it
-// sees, explores the nearest unseen edge, and takes the stair once the floor is walked.
+// sees, swaps its least worth slot for better loot (leaving that for them), smashes loot it will not carry
+// when something awake nearby wants it, explores the nearest unseen edge, and takes the stair once the floor is walked.
 import { W, H } from '../floors/8-floors-of-9-room-kinds.js';
 
 const STEPS = [[1, 0], [-1, 0], [0, 1], [0, -1]];
@@ -20,12 +21,24 @@ export function autopilotAction(game, { takeLoot = true, descend = true } = {}) 
     if (i >= 0) { p.selected = i; return { type: 'use' }; }
   }
   const under = f.items.find((fi) => fi.x === p.x && fi.y === p.y);
-  if (under && takeLoot && p.bag.length < 6) return { type: 'take' };
+  // What a thing is worth to carry: its value, less for each copy already in the bag.
+  const keep = (it, bag = p.bag) => it.value / (1 + bag.filter((b) => b.id === it.id).length);
+  const worst = p.bag.reduce((w, it, i) => (w < 0 || keep(it) < keep(p.bag[w]) ? i : w), -1);
+  // A kind of thing it has once left behind it never goes back for.
+  const left = (game.autopilotLeft ||= new Set());
+  const worth = (it) => !left.has(it.id) && (p.bag.length < 6 || keep(it) > keep(p.bag[worst]) + 1);
+  if (under && takeLoot) {
+    if (p.bag.length < 6 && !left.has(under.item.id)) return { type: 'take' };
+    if (p.bag.length >= 6 && worth(under.item)) { left.add(p.bag[worst].id); p.selected = worst; return { type: 'take' }; }
+    // Not worth a slot but wanted by something awake near: smash it so nobody has it.
+    const wanted = f.monsters.some((m) => !m.asleep && m.kind.wants(under.item, m) && Math.abs(m.x - p.x) + Math.abs(m.y - p.y) <= 8);
+    if (wanted) return { type: 'smash' };
+  }
   // Wear and wield the best of the bag.
   const bi = p.bag.findIndex((it) => (it.kind === 'weapon' && it.atk > (p.weapon ? p.weapon.atk : 0)) || (it.kind === 'armour' && it.def > (p.armour ? p.armour.def : 0)));
   if (bi >= 0) { p.selected = bi; return { type: 'use' }; }
   const goals = [];
-  if (takeLoot && p.bag.length < 6) for (const fi of f.items) if (game.canSee(fi.x, fi.y) && !(fi.x === p.x && fi.y === p.y)) goals.push([fi.x, fi.y]);
+  if (takeLoot) for (const fi of f.items) if (game.canSee(fi.x, fi.y) && !(fi.x === p.x && fi.y === p.y) && worth(fi.item)) goals.push([fi.x, fi.y]);
   if (!goals.length) {
     for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) {
       if (!game.explored(x, y) || !game.isOpen(x, y)) continue;

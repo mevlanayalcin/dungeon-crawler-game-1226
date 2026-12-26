@@ -107,12 +107,18 @@ export class Hud {
   showEnd(game, proof) {
     const s = game.stats;
     const won = game.over.won;
-    const theirs = s.takenByThem.slice(-6).map((t) => `<li>${t.by} took the ${t.item}${t.yours ? ' you left' : ''} · floor ${t.depth}</li>`).join('');
+    const theirs = s.takenByThem.slice(-3).map((t) => `<li>${t.by} took the ${t.item}${t.yours ? ' you left' : ''} · floor ${t.depth}</li>`).join('');
+    const rows = s.floors.map((r, i) => {
+      const end = i + 1 < s.floors.length ? s.floors[i + 1].from : game.turn;
+      const took = s.takenByThem.filter((t) => t.depth === r.depth).length;
+      return `<tr><td>${r.depth}</td><td>${end - r.from}</td><td>${r.taken}</td><td>${r.smashed}</td><td>${took}</td><td>${r.kills}</td><td>${r.captain ? 'yes' : ''}</td></tr>`;
+    }).join('');
     this.end.style.display = 'block';
     this.end.innerHTML = `<h1>${won ? 'OUT OF THE EIGHTH FLOOR' : `FALLEN ON FLOOR ${game.floor.depth}`}</h1>
-      <p>${won ? 'You climbed out with what you kept.' : 'What you left fought you to the end.'} ${game.turn} turns.</p>
+      <p>${won ? 'You climbed out with what you kept.' : 'What you left fought you to the end.'} ${game.turn} turns.${won ? ` Worth carried out: <b>${game.player.bag.filter((it) => it.kind === 'trinket').reduce((n, it) => n + it.value, 0)}</b>.` : ''}</p>
       <div class="cols"><div><h3>WHAT YOU DID WITH THE LOOT</h3><ul><li>Taken <b>${s.taken}</b></li><li>Smashed <b>${s.smashed}</b></li><li>Left for them <b>${s.left}</b></li><li>Monsters felled <b>${s.kills}</b></li></ul></div>
       <div><h3>WHAT THEY DID WITH IT</h3><ul><li>Picked up by monsters <b>${s.takenByThem.length}</b>, of it loot you had seen and left <b>${s.takenByThem.filter((t) => t.seen).length}</b></li><li>Used on you <b>${s.usedOnYou.length}</b></li><li>Carried down a floor <b>${s.carriedDown.length}</b></li>${theirs}</ul></div></div>
+      <table class="floors"><tr><th>FLOOR</th><th>TURNS</th><th>YOU TOOK</th><th>SMASHED</th><th>THEY TOOK</th><th>FELLED</th><th>CAPTAIN</th></tr>${rows}</table>
       <p class="dim">Proven at start: ${proof.stairReached}/${proof.floors} floors walkable to the stair · ${proof.lootReachable}/${proof.loot} loot reachable · ${proof.races} loot races timed. Press R to go down again.</p>`;
   }
 }

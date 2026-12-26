@@ -28,6 +28,7 @@ export function take(game) {
     game.say(`Bag full: you take the ${fi.item.name} and leave the ${out.name} for them`, 'bad');
   }
   game.stats.taken++;
+  game.floorRow().taken++;
   return true;
 }
 
@@ -37,6 +38,7 @@ export function smash(game) {
   game.floor.items = game.floor.items.filter((x) => x !== fi);
   game.makeNoise(game.player.x, game.player.y, SMASH_NOISE);
   game.stats.smashed++;
+  game.floorRow().smashed++;
   game.events.push({ type: 'smash', x: fi.x, y: fi.y });
   game.say(`You smash the ${fi.item.name}: nobody will have it (${SMASH_TURNS} turns, loud)`, 'warn');
   return SMASH_TURNS;

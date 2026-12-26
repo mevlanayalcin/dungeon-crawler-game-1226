@@ -61,9 +61,12 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #07090a; fon
 .tag.loot.under { color: #ffffff; font-weight: bold; }
 .hitnum { position: absolute; transform: translate(-50%, -50%); font: bold 22px Georgia, serif; color: #ffe8a0; text-shadow: 0 2px 4px #000; }
 .hitnum.bad { color: #ff5a3a; }
-.endcard { position: absolute; top: 120px; left: 50%; transform: translateX(-50%); width: 720px; background: rgba(8, 10, 10, 0.94); border: 1px solid #b08040; padding: 18px 26px; text-align: center; pointer-events: auto; }
+.endcard { position: absolute; top: 96px; left: 50%; transform: translateX(-50%); width: 720px; background: rgba(8, 10, 10, 0.94); border: 1px solid #b08040; padding: 18px 26px; text-align: center; pointer-events: auto; }
 .endcard h1 { margin: 0 0 6px; color: #f0b860; letter-spacing: 3px; }
 .endcard .cols { display: flex; gap: 24px; text-align: left; font-family: 'Trebuchet MS', sans-serif; }
 .endcard .cols > div { flex: 1; }
 .endcard ul { padding-left: 16px; margin: 4px 0; font-size: 13px; }
 .endcard b { color: #ffcf80; }
+.endcard table.floors { width: 100%; border-collapse: collapse; margin: 8px 0 4px; font: 12px 'Trebuchet MS', sans-serif; }
+.endcard table.floors th { color: #f0b860; font-weight: normal; letter-spacing: 1px; border-bottom: 1px solid #5d4a2c; padding: 2px; }
+.endcard table.floors td { text-align: center; padding: 1px; color: #e0d4bc; }

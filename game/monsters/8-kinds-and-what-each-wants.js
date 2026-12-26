@@ -1,4 +1,4 @@
-// The 8 monster kinds. Each wants its own kind of loot (its habit), walks to it when it smells it on
+// The 8 monster kinds and what each wants (its habit). Seven go for loot: each walks to what it wants when it smells it on
 // the floor, and then fights you with it. One kind wants nothing and only hunts, so the rest stand out.
 
 // What the monster already carries in the place this item would take (its hand, its back, its lamp).

@@ -1,7 +1,7 @@
 // The deep remembers what you left. When you take the stair, everything the living monsters of the
 // floor still hold goes down with them, and on the next floor a Captain of their kind waits by the
 // stair, carrying all of it. Kill what holds your loot before you leave, or meet it again below.
-import { KIND_BY_ID, spawnMonster } from '../monsters/8-kinds-each-wants-its-own-loot.js';
+import { KIND_BY_ID, spawnMonster } from '../monsters/8-kinds-and-what-each-wants.js';
 
 export function carryDown(game) {
   const carried = [];

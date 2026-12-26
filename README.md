@@ -5,7 +5,7 @@
 [![reward](https://make.fun/badge/best-dungeon-crawler-game-20261226-1200/mevlanayalcin/dungeon-crawler-game-1226/reward.svg)](https://make.fun/bounty/best-dungeon-crawler-game-20261226-1200?utm_source=github&utm_medium=readme&utm_campaign=best-dungeon-crawler-game-20261226-1200)
 
 A turn-based dungeon crawler seen from above and behind, lit by your torch. The loot on the floor is not only yours:
-each of the 8 monster kinds wants its own kind of loot, walks to it, picks it up and fights you with it. A Cairnback
+7 of the 8 monster kinds go for loot on the floor, each by its own habit: it walks to the loot, picks it up and fights you with it (the eighth, the Cinderhound, wants only you). A Cairnback
 with the Quarry Maul you left attacks at 11; a Shellback in your old Chain Shirt shrugs off your knife; a Gnawer drinks
 the draught you had no room for. Your bag holds 6, so every piece of loot is a choice, priced on screen in turns:
 

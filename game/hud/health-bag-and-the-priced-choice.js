@@ -2,7 +2,7 @@
 // (TAKE / SMASH / LEAVE, each with its cost in turns and who gains); WHAT THEY HOLD, the monsters of
 // this floor carrying loot and what came down from above; your health, attack, defence and the bag.
 import { FLOOR_COUNT, ROOM_KINDS } from '../floors/8-floors-of-9-room-kinds.js';
-import { KINDS, KIND_BY_ID } from '../monsters/8-kinds-each-wants-its-own-loot.js';
+import { KINDS, KIND_BY_ID } from '../monsters/8-kinds-and-what-each-wants.js';
 import { ITEMS, describeItem } from '../loot/24-items-and-what-they-do-in-their-hands.js';
 import { TRAPS } from '../traps/3-traps-that-spring-on-anyone.js';
 import { BAG_SLOTS } from '../bag/6-slots-take-smash-or-leave.js';
@@ -10,7 +10,7 @@ import { priceLoot, lootToPrice } from '../choices/every-loot-tile-priced-in-tur
 import { monsterAtk, describeHold } from '../loot/what-you-leave-they-wield.js';
 
 export const RULE = 'WHAT YOU LEAVE, THEY WIELD.';
-export const RULE_LINE = 'Every monster wants its own kind of loot. It walks to it, picks it up and fights you with it.';
+export const RULE_LINE = '7 of the 8 monster kinds go for the loot on the floor. They walk to it, pick it up and fight you with it.';
 
 const el = (tag, cls, parent) => { const e = document.createElement(tag); if (cls) e.className = cls; parent.appendChild(e); return e; };
 
@@ -38,8 +38,8 @@ export class Hud {
   setCounts(proof) {
     const n = (v) => v.toLocaleString('en-US');
     this.strip.innerHTML = [
-      `<b>${FLOOR_COUNT}</b> FLOORS`, `<b>${ROOM_KINDS.length}</b> ROOM KINDS`, `<b>${KINDS.length}</b> MONSTERS, EACH WANTS ITS OWN LOOT`,
-      `<b>${ITEMS.length}</b> ITEMS, WHAT EACH DOES IN THEIR HANDS`, `<b>${TRAPS.length}</b> TRAPS`,
+      `<b>${FLOOR_COUNT}</b> FLOORS`, `<b>${ROOM_KINDS.length}</b> ROOM KINDS`, `<b>${KINDS.length}</b> MONSTER KINDS, EACH WITH ITS OWN HABIT`,
+      `<b>${ITEMS.length}</b> ITEMS`, `<b>${TRAPS.length}</b> TRAPS`,
       `<b>${n(proof.stairReached)}/${n(proof.floors)}</b> FLOORS PROVEN`, `<b>${n(proof.races)}</b> LOOT RACES TIMED`,
     ].join(' · ');
   }

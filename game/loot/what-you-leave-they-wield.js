@@ -1,6 +1,6 @@
-// THE RULE: loot on the floor is not only yours. Every monster kind wants its own kind of loot (see
-// monsters/8-kinds-each-wants-its-own-loot.js), walks to it and picks it up, and from then on it fights
-// you with it: a Cairnback with the Quarry Maul you left hits for 11, a Shellback in your old Chain
+// THE RULE: loot on the floor is not only yours. Seven of the eight monster kinds want loot, each by its own habit (see
+// monsters/8-kinds-and-what-each-wants.js); each walks to it and picks it up, and from then on it fights
+// you with it: a Cairnback with the Quarry Maul you left attacks at 11, a Shellback in your old Chain
 // Shirt shrugs off your knife, a Gnawer drinks the draught you had no room for. Kill it and it drops
 // what it took (all but what a Rattlebag swallowed).
 

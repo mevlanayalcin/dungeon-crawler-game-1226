@@ -2,7 +2,7 @@
 // the rooms each kind keeps, monsters that want it, traps, and the stair down in the farthest room.
 // Deeper floors hold more rooms, more monsters, more kinds of them, and they hit harder.
 import { ITEMS } from '../loot/24-items-and-what-they-do-in-their-hands.js';
-import { kindsOnFloor, KIND_BY_ID, spawnMonster } from '../monsters/8-kinds-each-wants-its-own-loot.js';
+import { kindsOnFloor, KIND_BY_ID, spawnMonster } from '../monsters/8-kinds-and-what-each-wants.js';
 import { TRAPS } from '../traps/3-traps-that-spring-on-anyone.js';
 import { makeRandom, mixSeed } from '../core/seeded-random.js';
 

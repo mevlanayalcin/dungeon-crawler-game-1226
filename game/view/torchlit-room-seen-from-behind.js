@@ -161,6 +161,16 @@ export class DungeonView {
       e.asleep = m.asleep;
     }
     for (const [uid, e] of this.monsters) if (!alive.has(uid)) { this.level.remove(e.mesh); this.monsters.delete(uid); }
+    // A strike lunges the striker a third of a tile towards where it landed.
+    for (const ev of game.events) {
+      if (ev.type !== 'hit') continue;
+      const who = ev.from === 'player' ? { x: p.x, y: p.y, obj: this.player } : (() => {
+        const m = game.floor.monsters.find((o) => o.uid === ev.from);
+        const e = this.monsters.get(ev.from);
+        return m && e ? { x: m.x, y: m.y, obj: e.mesh } : null;
+      })();
+      if (who) who.obj.userData.lunge = { dx: Math.sign(ev.x - who.x), dz: Math.sign(ev.y - who.y), t: performance.now() };
+    }
     dressPlayer(this.player, p);
     this.player.traverse((o) => { o.castShadow = false; });
     this.playerTo = new THREE.Vector3(p.x, 0.05, p.y);
@@ -210,6 +220,16 @@ export class DungeonView {
       e.mesh.position.y = e.asleep ? 0.0 : 0.05 + Math.abs(Math.sin(time * 3 + e.mesh.id)) * 0.04;
     }
     for (const e of this.items.values()) e.mesh.rotation.y = time * 0.8;
+    const now = performance.now();
+    for (const obj of [this.player, ...[...this.monsters.values()].map((e) => e.mesh)]) {
+      const l = obj.userData.lunge;
+      if (!l) continue;
+      const k2 = (now - l.t) / 220;
+      if (k2 >= 1) { obj.userData.lunge = null; continue; }
+      const push = Math.sin(Math.PI * k2) * 0.33;
+      obj.position.x += l.dx * push * 0.25;
+      obj.position.z += l.dz * push * 0.25;
+    }
     const pp = this.player.position;
     this.torch.position.set(pp.x - 0.3, 2.3, pp.z + 0.25);
     this.torch.intensity = 20 + Math.sin(time * 13) * 1.2 + Math.sin(time * 7.3) * 1.5;

@@ -1,0 +1,68 @@
+html, body { margin: 0; height: 100%; overflow: hidden; background: #07090a; font-family: Georgia, 'Times New Roman', serif; color: #e8dcc4; }
+#room { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+#labels, #hud { position: fixed; inset: 0; pointer-events: none; }
+#hud .panel, #hud .slot { pointer-events: auto; }
+.panel { position: absolute; background: rgba(10, 13, 13, 0.84); border: 1px solid #5d4a2c; border-radius: 4px; padding: 10px 12px; box-shadow: 0 0 0 1px #000 inset; }
+.panel h3 { margin: 0 0 6px; font-size: 13px; letter-spacing: 1.5px; color: #f0b860; font-family: 'Trebuchet MS', sans-serif; }
+.panel h3 span { float: right; color: #ffd890; }
+.dim { color: #a89c86; font-size: 12px; font-family: 'Trebuchet MS', sans-serif; }
+.rule { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); text-align: center; width: 680px; text-shadow: 0 2px 6px #000; }
+.rule h1 { margin: 0; font-size: 32px; letter-spacing: 2px; color: #f6ead0; }
+.rule p { margin: 2px 0 0; font-size: 15px; color: #e0d2b4; font-family: 'Trebuchet MS', sans-serif; }
+.titlebox { top: 10px; left: 12px; width: 200px; background: rgba(10, 13, 13, 0.6); border-color: transparent; }
+.titlebox h2 { margin: 0; color: #f0a850; letter-spacing: 4px; font-size: 22px; }
+.titlebox .big { font-size: 15px; font-family: 'Trebuchet MS', sans-serif; font-weight: bold; }
+.mapbox { top: 10px; right: 12px; padding: 6px; }
+.maplabel { display: flex; justify-content: space-between; font: 11px 'Trebuchet MS', sans-serif; color: #c8b890; margin-bottom: 4px; letter-spacing: 1px; }
+.minimap { display: block; width: 240px; height: 180px; }
+.choice { top: 128px; left: 12px; width: 262px; }
+.choice .loot { font-size: 17px; color: #ffe0a0; margin-bottom: 2px; }
+.opt { display: flex; gap: 8px; align-items: flex-start; background: rgba(40, 32, 20, 0.6); border: 1px solid #3a3020; padding: 6px; margin-top: 6px; }
+.opt.risk { border-color: #a03a24; background: rgba(70, 20, 12, 0.55); }
+.opt b { display: block; font: bold 14px 'Trebuchet MS', sans-serif; color: #f4e6c8; }
+.opt small { display: block; font: 12px 'Trebuchet MS', sans-serif; color: #d8c8a8; }
+.key { border: 1px solid #c08a40; color: #f0b860; font: bold 13px 'Trebuchet MS', sans-serif; min-width: 18px; text-align: center; padding: 1px 3px; }
+.held { top: 222px; right: 12px; width: 240px; font-family: 'Trebuchet MS', sans-serif; }
+.hrow { font-size: 12px; margin: 4px 0; color: #e0d4bc; }
+.hrow b { color: #ffcf80; }
+.hrow small { display: block; color: #ff9a7a; }
+.sep { border-top: 1px dashed #5d4a2c; margin: 6px 0; }
+.vitals { bottom: 42px; left: 12px; width: 262px; font-family: 'Trebuchet MS', sans-serif; }
+.vitals .row { display: flex; align-items: center; gap: 8px; margin: 3px 0; font-size: 13px; }
+.vitals .small { font-size: 12px; color: #c8bca4; }
+.lab { color: #b8a888; font-size: 12px; letter-spacing: 1px; }
+.bar { flex: 1; height: 12px; background: #2a1410; border: 1px solid #5a2a20; }
+.bar i { display: block; height: 100%; background: linear-gradient(90deg, #a02a1a, #e0503a); }
+.bag { bottom: 42px; left: 50%; transform: translateX(-50%); width: 560px; font-family: 'Trebuchet MS', sans-serif; padding: 6px 8px; }
+.baghead { font-size: 12px; color: #f0b860; letter-spacing: 1px; margin-bottom: 4px; }
+.baghead span { float: right; color: #a89c86; letter-spacing: 0; }
+.slots { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; }
+.slot { position: relative; height: 52px; border: 1px solid #3c3222; background: rgba(30, 26, 18, 0.8); padding: 3px 4px 2px 14px; overflow: hidden; }
+.slot.sel { border-color: #f0b860; box-shadow: 0 0 6px #f0a040; }
+.slot .k { position: absolute; left: 3px; top: 2px; font-size: 10px; color: #a08860; }
+.slot b { display: block; font-size: 11px; color: #f4e6c8; }
+.slot small { display: block; font-size: 10px; color: #b0a488; line-height: 1.1; }
+.slot.weapon b { color: #d8e0e8; } .slot.draught b { color: #ff9a8a; } .slot.scroll b { color: #e8d8a8; } .slot.light b { color: #ffd070; } .slot.trinket b { color: #ffc840; } .slot.armour b { color: #a8d0c8; }
+.log { position: absolute; right: 12px; bottom: 42px; width: 300px; font: 12px 'Trebuchet MS', sans-serif; text-align: right; text-shadow: 0 1px 3px #000; }
+.log div { margin-top: 2px; color: #d8ccb0; }
+.log .bad { color: #ff8a6a; } .log .good { color: #a8e0b0; } .log .warn { color: #ffd070; }
+.strip { position: absolute; left: 0; right: 0; bottom: 0; height: 30px; line-height: 30px; text-align: center; background: rgba(6, 8, 8, 0.92); border-top: 1px solid #5d4a2c; font: 13px 'Trebuchet MS', sans-serif; letter-spacing: 0.5px; color: #d8ccb0; white-space: nowrap; overflow: hidden; }
+.strip b { color: #f0a850; }
+.tag { position: absolute; transform: translate(-50%, -100%); font: 11px 'Trebuchet MS', sans-serif; white-space: nowrap; text-align: center; text-shadow: 0 1px 2px #000, 0 0 4px #000; }
+.tag.mon i { font-style: normal; font-weight: bold; color: #ffb090; letter-spacing: 1px; }
+.tag.mon.cap i { color: #ffc840; }
+.tag.mon span { color: #e8dcc4; }
+.tag .holds { color: #ffd890; }
+.tag .holds b.yours { color: #ff7050; }
+.tag .state { color: #c8b8a0; font-style: italic; }
+.tag.loot { color: #ffe0a0; transform: translate(-50%, -50%); }
+.tag.loot em { display: block; font-style: normal; color: #ff7a5a; font-weight: bold; }
+.tag.loot.under { color: #ffffff; font-weight: bold; }
+.hitnum { position: absolute; transform: translate(-50%, -50%); font: bold 22px Georgia, serif; color: #ffe8a0; text-shadow: 0 2px 4px #000; }
+.hitnum.bad { color: #ff5a3a; }
+.endcard { position: absolute; top: 120px; left: 50%; transform: translateX(-50%); width: 720px; background: rgba(8, 10, 10, 0.94); border: 1px solid #b08040; padding: 18px 26px; text-align: center; pointer-events: auto; }
+.endcard h1 { margin: 0 0 6px; color: #f0b860; letter-spacing: 3px; }
+.endcard .cols { display: flex; gap: 24px; text-align: left; font-family: 'Trebuchet MS', sans-serif; }
+.endcard .cols > div { flex: 1; }
+.endcard ul { padding-left: 16px; margin: 4px 0; font-size: 13px; }
+.endcard b { color: #ffcf80; }

@@ -2,7 +2,7 @@
 // (TAKE / SMASH / LEAVE, each with its cost in turns and who gains); WHAT THEY HOLD, the monsters of
 // this floor carrying loot and what came down from above; your health, attack, defence and the bag.
 import { FLOOR_COUNT, ROOM_KINDS } from '../floors/8-floors-of-9-room-kinds.js';
-import { KINDS } from '../monsters/8-kinds-each-wants-its-own-loot.js';
+import { KINDS, KIND_BY_ID } from '../monsters/8-kinds-each-wants-its-own-loot.js';
 import { ITEMS, describeItem } from '../loot/24-items-and-what-they-do-in-their-hands.js';
 import { TRAPS } from '../traps/3-traps-that-spring-on-anyone.js';
 import { BAG_SLOTS } from '../bag/6-slots-take-smash-or-leave.js';
@@ -26,6 +26,7 @@ export class Hud {
     this.map.width = 240; this.map.height = 180;
     this.choice = el('div', 'panel choice', root);
     this.held = el('div', 'panel held', root);
+    this.habits = el('div', 'panel habits', root);
     this.vitals = el('div', 'panel vitals', root);
     this.bag = el('div', 'panel bag', root);
     this.log = el('div', 'log', root);
@@ -53,6 +54,9 @@ export class Hud {
     this.mapLabel.innerHTML = `<span>EXPLORED ${pct}%</span><span>${game.explored(f.stair.x, f.stair.y) ? 'STAIR FOUND' : 'STAIR NOT FOUND'}</span>`;
     this.drawChoice(game);
     this.drawHeld(game);
+    const seen = game.stats.kindsSeen;
+    this.habits.innerHTML = `<h3>HABITS YOU HAVE SEEN <span>${seen.length}/${KINDS.length}</span></h3>`
+      + seen.slice(-4).reverse().map((id) => `<div class="hrow"><b>${KIND_BY_ID[id].name}</b> ${KIND_BY_ID[id].habit}</div>`).join('');
     const max = game.playerMaxHp();
     this.vitals.innerHTML = `<div class="row"><span class="lab">HEALTH</span><span class="bar"><i style="width:${(100 * p.hp) / max}%"></i></span><b>${p.hp}/${max}</b></div>
       <div class="row"><span class="lab">ATK</span><b>${game.playerAtk()}</b><span class="lab">DEF</span><b>${game.playerDef()}</b><span class="lab">TORCH</span><b>${game.torchReach()}</b></div>

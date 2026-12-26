@@ -25,7 +25,7 @@ export class Game {
       x: 0, y: 0, hp: BASE_HP, weapon: ITEM_BY_ID['bone-knife'], armour: null, light: null,
       bag: [ITEM_BY_ID['mending-draught']], selected: 0, bonusAtk: 0, bonusDef: 0, bonusHp: 0, stunned: 0, ringTick: 0,
     };
-    this.stats = { taken: 0, smashed: 0, left: 0, kills: 0, takenByThem: [], usedOnYou: [], carriedDown: [], captains: 0, deepest: 1 };
+    this.stats = { taken: 0, smashed: 0, left: 0, kills: 0, takenByThem: [], usedOnYou: [], carriedDown: [], captains: 0, deepest: 1, kindsSeen: [] };
     this.enterFloor(1, { items: [], kind: null });
   }
 
@@ -124,6 +124,8 @@ export class Game {
     this.visible = visibleTiles(this.floor.tiles, this.player.x, this.player.y, this.torchReach());
     for (const k of this.visible) this.explore.add(k);
     for (const fi of this.floor.items) if (this.visible.has(fi.y * W + fi.x)) fi.seen = true;
+    // Each kind you meet shows you its habit, kept in the order you met them.
+    for (const m of this.floor.monsters) if (this.visible.has(m.y * W + m.x) && !this.stats.kindsSeen.includes(m.kind.id)) this.stats.kindsSeen.push(m.kind.id);
   }
 
   distancesFrom(x, y) {

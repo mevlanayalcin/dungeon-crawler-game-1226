@@ -6,7 +6,7 @@ import { autopilotAction } from './autopilot-plays-for-the-screenshots.js';
 export const POSES = {
   cover: { seed: 46, turns: 910 },
   fight: { seed: 10, turns: 1033 },
-  deep: { seed: 32, turns: 1289 },
+  deep: { seed: 31, turns: 1047, then: [{ type: 'wait' }, { type: 'wait' }] },
   end: { seed: 6, turns: 3000 },
 };
 

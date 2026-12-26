@@ -1,6 +1,14 @@
 // The 8 monster kinds. Each wants its own kind of loot (its habit), walks to it when it smells it on
 // the floor, and then fights you with it. One kind wants nothing and only hunts, so the rest stand out.
 
+// What the monster already carries in the place this item would take (its hand, its back, its lamp).
+export function heldInSlot(m, it) {
+  if (it.kind === 'weapon') return m.weapon;
+  if (it.kind === 'armour') return m.armour;
+  if (it.kind === 'light' && it.light) return m.light;
+  return null;
+}
+
 export const KINDS = [
   {
     id: 'gnawer', name: 'Gnawer', hp: 6, atk: 2, def: 0, speed: 1, sense: 10, from: 1,
@@ -11,7 +19,7 @@ export const KINDS = [
   {
     id: 'magpie', name: 'Magpie', hp: 5, atk: 1, def: 0, speed: 1, sense: 14, from: 1,
     habit: 'takes the shiniest thing, then runs',
-    wants: (it) => it.kind === 'trinket' || it.value >= 12,
+    wants: (it, m) => it.kind === 'trinket' || (it.value >= 12 && !(heldInSlot(m, it) && heldInSlot(m, it).value >= it.value)),
     colour: 0x3c4a66,
   },
   {
@@ -35,7 +43,7 @@ export const KINDS = [
   {
     id: 'wickwight', name: 'Wickwight', hp: 8, atk: 2, def: 0, speed: 1, sense: 12, from: 4,
     habit: 'carries lamps and throws oil',
-    wants: (it) => it.kind === 'light',
+    wants: (it, m) => it.kind === 'light' && !(it.light && m.light),
     colour: 0xd8c690,
   },
   {

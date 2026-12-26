@@ -33,17 +33,17 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #07090a; fon
 .lab { color: #b8a888; font-size: 12px; letter-spacing: 1px; }
 .bar { flex: 1; height: 12px; background: #2a1410; border: 1px solid #5a2a20; }
 .bar i { display: block; height: 100%; background: linear-gradient(90deg, #a02a1a, #e0503a); }
-.bag { bottom: 42px; left: 50%; transform: translateX(-50%); width: 560px; font-family: 'Trebuchet MS', sans-serif; padding: 6px 8px; }
+.bag { bottom: 40px; right: 12px; width: 470px; font-family: 'Trebuchet MS', sans-serif; padding: 6px 8px; }
 .baghead { font-size: 12px; color: #f0b860; letter-spacing: 1px; margin-bottom: 4px; }
 .baghead span { float: right; color: #a89c86; letter-spacing: 0; }
 .slots { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; }
-.slot { position: relative; height: 52px; border: 1px solid #3c3222; background: rgba(30, 26, 18, 0.8); padding: 3px 4px 2px 14px; overflow: hidden; }
+.slot { position: relative; height: 46px; border: 1px solid #3c3222; background: rgba(30, 26, 18, 0.8); padding: 3px 4px 2px 14px; overflow: hidden; }
 .slot.sel { border-color: #f0b860; box-shadow: 0 0 6px #f0a040; }
 .slot .k { position: absolute; left: 3px; top: 2px; font-size: 10px; color: #a08860; }
 .slot b { display: block; font-size: 11px; color: #f4e6c8; }
 .slot small { display: block; font-size: 10px; color: #b0a488; line-height: 1.1; }
 .slot.weapon b { color: #d8e0e8; } .slot.draught b { color: #ff9a8a; } .slot.scroll b { color: #e8d8a8; } .slot.light b { color: #ffd070; } .slot.trinket b { color: #ffc840; } .slot.armour b { color: #a8d0c8; }
-.log { position: absolute; right: 12px; bottom: 42px; width: 300px; font: 12px 'Trebuchet MS', sans-serif; text-align: right; text-shadow: 0 1px 3px #000; }
+.log { position: absolute; right: 12px; bottom: 132px; width: 380px; font: 12px 'Trebuchet MS', sans-serif; text-align: right; text-shadow: 0 1px 3px #000; }
 .log div { margin-top: 2px; color: #d8ccb0; }
 .log .bad { color: #ff8a6a; } .log .good { color: #a8e0b0; } .log .warn { color: #ffd070; }
 .strip { position: absolute; left: 0; right: 0; bottom: 0; height: 30px; line-height: 30px; text-align: center; background: rgba(6, 8, 8, 0.92); border-top: 1px solid #5d4a2c; font: 13px 'Trebuchet MS', sans-serif; letter-spacing: 0.5px; color: #d8ccb0; white-space: nowrap; overflow: hidden; }

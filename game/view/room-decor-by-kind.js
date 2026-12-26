@@ -97,6 +97,8 @@ export function decorFor(floor) {
         o.visible = known(x, y);
         const near = y > p.y && y - p.y <= 7 && Math.abs(x - p.x) <= 9 && floor.tiles[y][x] === 'o';
         if (floor.tiles[y][x] === 'o') { o.scale.y = near ? 0.25 : 1.4; o.position.y = o.scale.y / 2; }
+        // A door frame between you and the camera is cut away like the wall it stands in.
+        if (floor.tiles[y][x] === '+' && y > p.y && y - p.y <= 7 && Math.abs(x - p.x) <= 9) o.visible = false;
       }
       for (const l of lamps) l.visible = known(...l.userData.tile);
     },

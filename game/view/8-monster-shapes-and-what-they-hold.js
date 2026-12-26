@@ -91,9 +91,10 @@ const BUILD = {
 export function monsterMesh(m) {
   const g = new THREE.Group();
   BUILD[m.kind.id](g, m.kind.colour);
+  g.scale.setScalar(1.15);
   if (m.captain) {
-    g.scale.setScalar(1.25);
-    const crown = new THREE.Mesh(new THREE.TorusGeometry(0.22, 0.04, 8, 16), glowMat(0xffb43c));
+    g.scale.setScalar(1.45);
+    const crown = new THREE.Mesh(new THREE.TorusGeometry(0.15, 0.035, 8, 16), glowMat(0xffb43c));
     crown.rotation.x = Math.PI / 2;
     crown.position.y = 1.6;
     g.add(crown);

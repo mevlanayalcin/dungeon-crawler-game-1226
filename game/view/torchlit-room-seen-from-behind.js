@@ -20,7 +20,7 @@ export class DungeonView {
     this.scene = new THREE.Scene();
     this.scene.background = new THREE.Color(0x07090a);
     this.scene.fog = new THREE.Fog(0x07090a, 11, 24);
-    this.camera = new THREE.PerspectiveCamera(42, 16 / 10, 0.1, 80);
+    this.camera = new THREE.PerspectiveCamera(40, 16 / 10, 0.1, 80);
     this.scene.add(new THREE.HemisphereLight(0x5a7a80, 0x2a1a10, 0.9));
     this.torch = new THREE.PointLight(0xff9a48, 20, 12, 1.3);
     this.torch.castShadow = true;
@@ -28,6 +28,9 @@ export class DungeonView {
     this.torch.shadow.bias = -0.004;
     this.torch.shadow.radius = 3;
     this.scene.add(this.torch);
+    // A faint cold fill from the camera's side, so a monster between you and the camera is not a black cut-out.
+    this.fill = new THREE.DirectionalLight(0x7a8aa0, 0.7);
+    this.scene.add(this.fill, this.fill.target);
     this.tex = { wall: wallTexture(), floor: floorTexture(), glow: glowTexture() };
     this.level = null;
     this.monsters = new Map();
@@ -214,6 +217,8 @@ export class DungeonView {
     if (!this.camPos) this.camPos = want.clone();
     this.camPos.lerp(want, 1 - Math.exp(-dt * 5));
     this.camera.position.copy(this.camPos);
+    this.fill.position.set(this.camPos.x + 2, this.camPos.y, this.camPos.z + 3);
+    this.fill.target.position.set(pp.x, 0, pp.z);
     this.camera.lookAt(this.camPos.x, 0, this.camPos.z - 6.9);
     this.decor.flicker(time);
     this.renderer.render(this.scene, this.camera);

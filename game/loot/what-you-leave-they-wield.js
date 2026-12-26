@@ -72,6 +72,7 @@ export function takeUp(game, m, fi) {
     if (it.atk) m.atk += it.atk;
     if (it.hp) { m.maxHp += it.hp; m.hp += it.hp; }
   } else if (it.kind === 'light' && it.light) {
+    if (m.light) game.dropOnFloor(m.light, m.x, m.y, false);
     m.light = it;
   } else {
     m.holds.push(it);
